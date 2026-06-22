@@ -1,0 +1,26 @@
+{
+  "name": "IELTS Vocab Master",
+  "short_name": "VocabMaster",
+  "description": "雅思核心词汇学习应用：艾宾浩斯遗忘曲线、康奈尔笔记、番茄工作法",
+  "start_url": "/ielts-vocab-master/",
+  "display": "standalone",
+  "background_color": "#FDFBF7",
+  "theme_color": "#FDFBF7",
+  "orientation": "portrait-primary",
+  "scope": "/ielts-vocab-master/",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "/ielts-vocab-master/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/ielts-vocab-master/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FDFBF7;
+  --color-cream-dark: #F5F0E8;
+  --color-ink: #1A1A1A;
+  --color-ink-light: #4A4A4A;
+  --color-ink-muted: #8C8C8C;
+  --color-accent: #C25E00;
+  --color-accent-soft: #FFF0E0;
+  --color-accent-dark: #E88C3A;
+  --color-success: #2D6A4F;
+  --color-success-soft: #E7F3EF;
+  --color-danger: #9B2335;
+  --color-danger-soft: #F9E8EB;
+  --color-border: #E5E2DA;
+  --color-border-dark: #333333;
+  --color-dark-bg: #121212;
+  --color-dark-surface: #1A1A1A;
+
+  --font-sans: "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-serif: "Noto Serif", "Noto Serif SC", "Georgia", "Times New Roman", "Songti SC", serif;
+  --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, Consolas, monospace;
+  --font-hand: "Noto Serif", "Georgia", serif;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  [data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    transition: background-color 0.4s ease, color 0.4s ease;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  [data-theme="dark"] body {
+    background-color: var(--color-dark-bg);
+    color: #EAEAEA;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  code, .mono {
+    font-family: var(--font-mono);
+  }
+
+  ::selection {
+    background-color: var(--color-accent-soft);
+    color: var(--color-accent);
+  }
+
+  [data-theme="dark"] ::selection {
+    background-color: rgba(232, 140, 58, 0.25);
+    color: var(--color-accent-dark);
+  }
+}
+
+@layer components {
+  .handwritten {
+    font-family: var(--font-hand);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+  }
+
+  .editorial-card {
+    background-color: rgba(255, 255, 255, 0.6);
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    padding: 24px;
+    backdrop-filter: blur(8px);
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+  }
+
+  [data-theme="dark"] .editorial-card {
+    background-color: rgba(26, 26, 26, 0.6);
+    border-color: var(--color-border-dark);
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 999px;
+    background-color: var(--color-ink);
+    color: var(--color-cream);
+    font-weight: 500;
+    transition: transform 0.15s ease, background-color 0.3s ease;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    background-color: var(--color-accent);
+  }
+
+  [data-theme="dark"] .btn-primary {
+    background-color: #EAEAEA;
+    color: var(--color-dark-bg);
+  }
+
+  [data-theme="dark"] .btn-primary:hover {
+    background-color: var(--color-accent-dark);
+    color: var(--color-dark-bg);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 999px;
+    border: 1px solid var(--color-border);
+    background-color: transparent;
+    color: var(--color-ink);
+    font-weight: 500;
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent-soft);
+  }
+
+  [data-theme="dark"] .btn-secondary {
+    border-color: var(--color-border-dark);
+    color: #EAEAEA;
+  }
+
+  [data-theme="dark"] .btn-secondary:hover {
+    background-color: rgba(232, 140, 58, 0.15);
+  }
+
+  .section-title {
+    font-family: var(--font-serif);
+    font-size: 2.25rem;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  @media (max-width: 768px) {
+    .section-title {
+      font-size: 1.75rem;
+    }
+  }
+
+  .label-caps {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-ink-muted);
+  }
+
+  [data-theme="dark"] .label-caps {
+    color: #888;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
